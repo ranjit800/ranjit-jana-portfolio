@@ -5,6 +5,7 @@ import Herobg from "../../public/Images/HeroImg.svg";
 import rightImg from "../../public/Images/Fimg.svg";
 import Button from "../WrapperComponents/Button";
 import { IoIosReturnRight } from "react-icons/io";
+import { Hand } from "lucide-react";
 
 const HeroHome = () => {
   const [text, setText] = useState("");
@@ -49,7 +50,7 @@ const HeroHome = () => {
         <div id="main" className="flex flex-col md:flex-row ">
           <div id="left" className="w-full md:w-1/2 h-full  p-5">
             <h1 className="text-[#FFFFE4] text-4xl md:text-5xl font-bold mb-4">
-              <span className="text-sm"> ✌️Hello, </span> <br /> I'm{" "}
+              <span className="text-sm flex items-center gap-1"> <Hand className="w-4 h-4" />Hello, </span> <br /> I'm{" "}
               <span className="text-transparent text-5xl bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-400 animate-pulse shadow-glow">Ranjit jana</span> <br />
               <span className="inline-block h-10 mt-2">
                 {text}

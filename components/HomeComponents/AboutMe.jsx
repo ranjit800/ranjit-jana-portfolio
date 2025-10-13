@@ -1,145 +1,227 @@
-"use client"; // Required for GSAP in Next.js
+"use client";
 
-import React, { useEffect, useRef } from "react";
-
+import React from "react";
+import { motion } from "motion/react";
+import { Flame, Zap, Palette, Rocket, Smartphone, Link2, Settings, Shield, Target, Sparkles, Code2, Database } from "lucide-react";
 import Image from "next/image";
-import profilePic from "@/public/Images/my-pic.jpg"; // Replace with your image
-
-
+import profilePic from "@/public/Images/my-pic.jpg";
 
 const About = () => {
- 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
+  const skills = {
+    frontend: [
+      { icon: Zap, text: "React.js, Next.js & Tailwind CSS", color: "from-blue-400 to-cyan-400" },
+      { icon: Palette, text: "GSAP & Framer Motion", color: "from-purple-400 to-pink-400" },
+      { icon: Rocket, text: "API Integration & State Management", color: "from-orange-400 to-red-400" },
+      { icon: Smartphone, text: "Responsive & Mobile-First Design", color: "from-green-400 to-emerald-400" },
+    ],
+    backend: [
+      { icon: Code2, text: "RESTful & GraphQL APIs", color: "from-teal-400 to-cyan-400" },
+      { icon: Settings, text: "Node.js & Express.js", color: "from-yellow-400 to-orange-400" },
+      { icon: Database, text: "MongoDB & Firebase", color: "from-green-400 to-teal-400" },
+      { icon: Shield, text: "JWT & OAuth Authentication", color: "from-red-400 to-pink-400" },
+    ],
+  };
 
   return (
-    <section  className="bg-black text-white py-16 min-h-screen">
-      <div className="container mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
-        {/* Left: Text Content */}
-        <div  className="md:w-1/2 text-center md:text-left">
-          <h2 className="hidden md:block text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-pink-400  text-transparent bg-clip-text">
-            About Me
+    <section className="relative bg-black text-white py-20 md:py-32 overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-pink-500/5" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-600/10 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-purple-600/10 via-transparent to-transparent" />
+
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        {/* Section Header */}
+        <motion.div initial={{ opacity: 0, y: -20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20"
+          >
+            <Sparkles className="w-4 h-4 text-blue-400" />
+            <span className="text-sm font-semibold text-blue-400 uppercase tracking-wider">About Me</span>
+          </motion.div>
+          <h2 className="text-4xl md:text-6xl font-bold mb-4">
+            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Transforming Ideas Into</span>
+            <br />
+            <span className="text-white">Digital Reality</span>
           </h2>
-          <p className="text-gray-300 leading-relaxed mb-4">
-          Greting, I'm <span className="text-blue-400 font-semibold">Ranjit Jana</span>, a{" "}
-            <span className="text-yellow-400 font-semibold">Frontend-Focused MERN Stack Developer</span>{" "}
-            with 6 months of experience at North Star Metrics. I specialize in crafting fast, user-friendly, 
-            and scalable web applications. During my time at North Star Metrics, I worked on developing 
-            crypto-based platforms with real-time data integration and interactive UI components.
-          </p>
-          
-          {/* Strong Focus on Frontend */}
-          <div className="bg-gray-900 p-4 rounded-lg shadow-lg mb-4">
-            <h3 className="text-lg font-semibold text-blue-400">🔥 Frontend Expertise</h3>
-            <ul className="text-gray-300 text-sm mt-2 space-y-1">
-              <li>⚡ React.js, Next.js, Tailwind CSS - Creating high-performance UI</li>
-              <li>🎨 GSAP, Framer Motion - Smooth animations & page transitions</li>
-              <li>🚀 API Integration - Fetching, caching & handling dynamic data</li>
-              <li>📱 Responsive Design - Ensuring seamless experience across devices</li>
-            </ul>
-          </div>
+        </motion.div>
 
-          {/* API Integration Section */}
-          <div className="bg-gray-900 p-4 rounded-lg shadow-lg mb-4">
-            <h3 className="text-lg font-semibold text-green-400">🔗 API & Backend Integration</h3>
-            <ul className="text-gray-300 text-sm mt-2 space-y-1">
-              <li>📡 RESTful & GraphQL APIs - Seamless data fetching & management</li>
-              <li>⚙️ Axios, Fetch API - Optimized client-server communication</li>
-              <li>🔐 Auth & Security - JWT, OAuth, Firebase Authentication</li>
-            </ul>
-          </div>
-
-          {/* Freelancing Section */}
-          <p className="text-green-400 font-semibold text-lg mt-4">
-            🎯 Currently working as a Freelancer – Open to projects & collaborations!
-          </p>
-          <button className="mt-4 px-6 py-2 bg-blue-500 rounded-lg font-semibold text-white shadow-md hover:bg-blue-600 transition">
-            🚀 Hire Me
-          </button>
-        </div>
-
-        {/* Right: Profile Image */}
-        <div  className="md:w-1/2 flex justify-center relative">
-        <div className="flex flex-col items-center">
-        <h2 className="block md:hidden text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-pink-400  text-transparent bg-clip-text">
-            About Me
-          </h2>
-          <div className="relative w-64 h-64 rounded-full overflow-hidden border-4 border-blue-500 shadow-lg">
-          
-            <Image
-              src={profilePic}
-              alt="Ranjit Jana"
-              layout="fill"
-              objectFit="cover"
-              className="hover:scale-110 transition-transform duration-500"
-            />
-          </div>
-        </div>
-       
-
-          {/* Rotating Gear Badge - Open for Work */}
-          <div className="absolute -bottom-8 left-5 animate-spin-slow">
-            <svg fill="#3B82F6" height="80px" width="80px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.75 22.75" className="drop-shadow-lg">
-              <path d="M11.618,0.091c0,0.329,0,0.658,0,0.987c0.436,0.168,1.078,0.129,1.561,0.248c0.157-0.286,0.167-0.71,0.251-1.067 c0.729,0.008,1.167,0.312,1.81,0.409c-0.051,0.417-0.208,0.725-0.328,1.07c0.379,0.335,0.994,0.433,1.399,0.74 c0.259-0.26,0.432-0.61,0.578-0.988c0.592,0.288,1.13,0.625,1.564,1.072c-0.135,0.387-0.461,0.583-0.663,0.907 c0.271,0.204,0.358,0.364,0.579,0.574c0.05,0.049,0.498,0.575,0.576,0.578c0.33,0.015,0.561-0.74,0.823-0.741 c0.41-0.003,0.88,1.082,1.155,1.399c-0.168,0.356-0.584,0.461-0.907,0.661c0.15,0.562,0.538,0.887,0.658,1.481 c0.454-0.071,0.703-0.342,1.155-0.412c0.246,0.549,0.461,1.134,0.574,1.812c-0.412,0.056-0.774,0.154-1.15,0.247 c0.025,0.523,0.233,0.87,0.164,1.484c0.27,0.167,0.834,0.045,1.235,0.083c0.195,0.518,0.045,1.343,0,1.895 c-0.31-0.13-0.869-0.011-1.155-0.167c-0.16,0.469-0.215,1.048-0.325,1.566c0.307,0.184,0.695,0.291,1.152,0.328 c-0.109,0.687-0.413,1.184-0.578,1.812c-0.457-0.088-0.8-0.296-1.151-0.495c-0.315,0.43-0.487,0.999-0.827,1.402 c0.3,0.248,0.632,0.465,0.987,0.659c-0.274,0.597-0.668,1.081-1.153,1.482c-0.43-0.118-0.54-0.555-0.906-0.741 c-0.424,0.312-0.708,0.771-1.234,0.986c0.2,0.407,0.589,0.624,0.742,1.072c-0.526,0.349-1.009,0.748-1.646,0.989 c-0.109-0.415-0.34-0.704-0.498-1.071c-0.536,0.15-0.896,0.477-1.48,0.578c0.033,0.485,0.292,0.748,0.33,1.234 c-0.585,0.158-1.134,0.349-1.814,0.413c-0.104-0.335-0.15-0.729-0.163-1.154c-0.633-0.058-1.013,0.14-1.646,0.083 c-0.04,0.398,0.084,0.962-0.084,1.235c-0.651-0.012-1.192-0.129-1.814-0.164c-0.01-0.451,0.096-0.784,0.17-1.154 c-0.399-0.264-1.124-0.197-1.485-0.493c-0.282,0.268-0.308,0.791-0.498,1.151c-0.625-0.194-1.148-0.495-1.729-0.74 c0.099-0.398,0.369-0.62,0.498-0.989c-0.249-0.495-0.929-0.554-1.236-0.99c-0.314,0.237-0.541,0.562-0.741,0.907 c-0.526-0.353-0.998-0.761-1.401-1.234c0.18-0.37,0.553-0.545,0.822-0.822c-0.343-0.428-0.716-0.826-0.986-1.32 c-0.359,0.19-0.601,0.502-1.071,0.577c-0.264-0.534-0.574-1.022-0.827-1.564c0.281-0.243,0.688-0.359,1.071-0.494 c-0.201-0.485-0.424-0.949-0.493-1.566c-0.432,0.037-0.721,0.21-1.155,0.247c-0.15-0.521-0.34-1.398-0.246-1.894 c0.381-0.006,0.805,0.034,1.072-0.084c0-0.548,0-1.099,0-1.646C0.698,10.514,0.376,10.422,0,10.388 c0.132-0.582,0.175-1.255,0.33-1.811C0.789,8.529,0.965,8.764,1.4,8.741c0.275-0.389,0.275-1.046,0.577-1.4 c-0.201-0.294-0.64-0.35-0.987-0.496c0.128-0.722,0.593-1.11,0.823-1.727C2.171,5.28,2.424,5.551,2.805,5.692 c0.313-0.427,0.632-0.848,0.986-1.236c-0.158-0.335-0.552-0.437-0.742-0.74c0.292-0.585,0.911-0.848,1.32-1.319 c0.292,0.201,0.446,0.547,0.658,0.825c0.548-0.194,0.881-0.604,1.4-0.825c-0.124-0.341-0.234-0.7-0.494-0.907 c0.464-0.415,1.094-0.66,1.81-0.822C7.75,1.074,7.987,1.25,7.992,1.656c0.625-0.033,0.98-0.341,1.648-0.33 C9.625,0.9,9.487,0.604,9.475,0.174C10.152,0.152,10.971-0.126,11.618,0.091z"/>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white text-xs font-bold text-center">OPEN FOR WORK</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-7xl mx-auto">
+          {/* Left Side - Image & Stats */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="flex flex-col items-center lg:items-start gap-8"
+          >
+            {/* Profile Image with Gradient Border */}
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse" />
+              <div className="relative">
+                <div className="w-72 h-72 md:w-96 md:h-96 rounded-3xl overflow-hidden border-4 border-black">
+                  <Image src={profilePic} alt="Ranjit Jana" fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                </div>
+                {/* Floating Badge */}
+                <motion.div
+                  animate={{
+                    y: [0, -10, 0],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute -bottom-6 -right-6 bg-gradient-to-r from-green-400 to-emerald-500 rounded-2xl px-6 py-3 shadow-2xl"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-white rounded-full animate-pulse" />
+                    <span className="text-white font-bold text-sm">Open to Work</span>
+                  </div>
+                </motion.div>
+              </div>
             </div>
-          </div>
 
-          {/* Rotating Gear Badge - Let's Connect */}
-          <div className="absolute md:top-0 md:right-5 top-10 right-5 animate-spin-slow-reverse">
-            <svg fill="#F59E0B" height="70px" width="70px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.75 22.75" className="drop-shadow-lg">
-              <path d="M11.618,0.091c0,0.329,0,0.658,0,0.987c0.436,0.168,1.078,0.129,1.561,0.248c0.157-0.286,0.167-0.71,0.251-1.067 c0.729,0.008,1.167,0.312,1.81,0.409c-0.051,0.417-0.208,0.725-0.328,1.07c0.379,0.335,0.994,0.433,1.399,0.74 c0.259-0.26,0.432-0.61,0.578-0.988c0.592,0.288,1.13,0.625,1.564,1.072c-0.135,0.387-0.461,0.583-0.663,0.907 c0.271,0.204,0.358,0.364,0.579,0.574c0.05,0.049,0.498,0.575,0.576,0.578c0.33,0.015,0.561-0.74,0.823-0.741 c0.41-0.003,0.88,1.082,1.155,1.399c-0.168,0.356-0.584,0.461-0.907,0.661c0.15,0.562,0.538,0.887,0.658,1.481 c0.454-0.071,0.703-0.342,1.155-0.412c0.246,0.549,0.461,1.134,0.574,1.812c-0.412,0.056-0.774,0.154-1.15,0.247 c0.025,0.523,0.233,0.87,0.164,1.484c0.27,0.167,0.834,0.045,1.235,0.083c0.195,0.518,0.045,1.343,0,1.895 c-0.31-0.13-0.869-0.011-1.155-0.167c-0.16,0.469-0.215,1.048-0.325,1.566c0.307,0.184,0.695,0.291,1.152,0.328 c-0.109,0.687-0.413,1.184-0.578,1.812c-0.457-0.088-0.8-0.296-1.151-0.495c-0.315,0.43-0.487,0.999-0.827,1.402 c0.3,0.248,0.632,0.465,0.987,0.659c-0.274,0.597-0.668,1.081-1.153,1.482c-0.43-0.118-0.54-0.555-0.906-0.741 c-0.424,0.312-0.708,0.771-1.234,0.986c0.2,0.407,0.589,0.624,0.742,1.072c-0.526,0.349-1.009,0.748-1.646,0.989 c-0.109-0.415-0.34-0.704-0.498-1.071c-0.536,0.15-0.896,0.477-1.48,0.578c0.033,0.485,0.292,0.748,0.33,1.234 c-0.585,0.158-1.134,0.349-1.814,0.413c-0.104-0.335-0.15-0.729-0.163-1.154c-0.633-0.058-1.013,0.14-1.646,0.083 c-0.04,0.398,0.084,0.962-0.084,1.235c-0.651-0.012-1.192-0.129-1.814-0.164c-0.01-0.451,0.096-0.784,0.17-1.154 c-0.399-0.264-1.124-0.197-1.485-0.493c-0.282,0.268-0.308,0.791-0.498,1.151c-0.625-0.194-1.148-0.495-1.729-0.74 c0.099-0.398,0.369-0.62,0.498-0.989c-0.249-0.495-0.929-0.554-1.236-0.99c-0.314,0.237-0.541,0.562-0.741,0.907 c-0.526-0.353-0.998-0.761-1.401-1.234c0.18-0.37,0.553-0.545,0.822-0.822c-0.343-0.428-0.716-0.826-0.986-1.32 c-0.359,0.19-0.601,0.502-1.071,0.577c-0.264-0.534-0.574-1.022-0.827-1.564c0.281-0.243,0.688-0.359,1.071-0.494 c-0.201-0.485-0.424-0.949-0.493-1.566c-0.432,0.037-0.721,0.21-1.155,0.247c-0.15-0.521-0.34-1.398-0.246-1.894 c0.381-0.006,0.805,0.034,1.072-0.084c0-0.548,0-1.099,0-1.646C0.698,10.514,0.376,10.422,0,10.388 c0.132-0.582,0.175-1.255,0.33-1.811C0.789,8.529,0.965,8.764,1.4,8.741c0.275-0.389,0.275-1.046,0.577-1.4 c-0.201-0.294-0.64-0.35-0.987-0.496c0.128-0.722,0.593-1.11,0.823-1.727C2.171,5.28,2.424,5.551,2.805,5.692 c0.313-0.427,0.632-0.848,0.986-1.236c-0.158-0.335-0.552-0.437-0.742-0.74c0.292-0.585,0.911-0.848,1.32-1.319 c0.292,0.201,0.446,0.547,0.658,0.825c0.548-0.194,0.881-0.604,1.4-0.825c-0.124-0.341-0.234-0.7-0.494-0.907 c0.464-0.415,1.094-0.66,1.81-0.822C7.75,1.074,7.987,1.25,7.992,1.656c0.625-0.033,0.98-0.341,1.648-0.33 C9.625,0.9,9.487,0.604,9.475,0.174C10.152,0.152,10.971-0.126,11.618,0.091z"/>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white text-xs font-bold text-center">LET'S CONNECT</span>
+            {/* Quick Stats */}
+            <div className="grid grid-cols-3 gap-4 w-full max-w-md">
+              {[
+                { number: "6+", label: "Months Exp" },
+                { number: "10+", label: "Projects" },
+                { number: "100%", label: "Dedicated" },
+              ].map((stat, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-gradient-to-br from-gray-900/50 to-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-2xl p-4 text-center hover:border-blue-500/50 transition-all duration-300"
+                >
+                  <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">{stat.number}</div>
+                  <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
+                </motion.div>
+              ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Rotating Gear Badge - Available 24/7 */}
-          <div className="absolute md:top-1/2 md:right-0 top-60 right-5 animate-spin-slow">
-            <svg fill="#10B981" height="60px" width="60px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.75 22.75" className="drop-shadow-lg">
-              <path d="M11.618,0.091c0,0.329,0,0.658,0,0.987c0.436,0.168,1.078,0.129,1.561,0.248c0.157-0.286,0.167-0.71,0.251-1.067 c0.729,0.008,1.167,0.312,1.81,0.409c-0.051,0.417-0.208,0.725-0.328,1.07c0.379,0.335,0.994,0.433,1.399,0.74 c0.259-0.26,0.432-0.61,0.578-0.988c0.592,0.288,1.13,0.625,1.564,1.072c-0.135,0.387-0.461,0.583-0.663,0.907 c0.271,0.204,0.358,0.364,0.579,0.574c0.05,0.049,0.498,0.575,0.576,0.578c0.33,0.015,0.561-0.74,0.823-0.741 c0.41-0.003,0.88,1.082,1.155,1.399c-0.168,0.356-0.584,0.461-0.907,0.661c0.15,0.562,0.538,0.887,0.658,1.481 c0.454-0.071,0.703-0.342,1.155-0.412c0.246,0.549,0.461,1.134,0.574,1.812c-0.412,0.056-0.774,0.154-1.15,0.247 c0.025,0.523,0.233,0.87,0.164,1.484c0.27,0.167,0.834,0.045,1.235,0.083c0.195,0.518,0.045,1.343,0,1.895 c-0.31-0.13-0.869-0.011-1.155-0.167c-0.16,0.469-0.215,1.048-0.325,1.566c0.307,0.184,0.695,0.291,1.152,0.328 c-0.109,0.687-0.413,1.184-0.578,1.812c-0.457-0.088-0.8-0.296-1.151-0.495c-0.315,0.43-0.487,0.999-0.827,1.402 c0.3,0.248,0.632,0.465,0.987,0.659c-0.274,0.597-0.668,1.081-1.153,1.482c-0.43-0.118-0.54-0.555-0.906-0.741 c-0.424,0.312-0.708,0.771-1.234,0.986c0.2,0.407,0.589,0.624,0.742,1.072c-0.526,0.349-1.009,0.748-1.646,0.989 c-0.109-0.415-0.34-0.704-0.498-1.071c-0.536,0.15-0.896,0.477-1.48,0.578c0.033,0.485,0.292,0.748,0.33,1.234 c-0.585,0.158-1.134,0.349-1.814,0.413c-0.104-0.335-0.15-0.729-0.163-1.154c-0.633-0.058-1.013,0.14-1.646,0.083 c-0.04,0.398,0.084,0.962-0.084,1.235c-0.651-0.012-1.192-0.129-1.814-0.164c-0.01-0.451,0.096-0.784,0.17-1.154 c-0.399-0.264-1.124-0.197-1.485-0.493c-0.282,0.268-0.308,0.791-0.498,1.151c-0.625-0.194-1.148-0.495-1.729-0.74 c0.099-0.398,0.369-0.62,0.498-0.989c-0.249-0.495-0.929-0.554-1.236-0.99c-0.314,0.237-0.541,0.562-0.741,0.907 c-0.526-0.353-0.998-0.761-1.401-1.234c0.18-0.37,0.553-0.545,0.822-0.822c-0.343-0.428-0.716-0.826-0.986-1.32 c-0.359,0.19-0.601,0.502-1.071,0.577c-0.264-0.534-0.574-1.022-0.827-1.564c0.281-0.243,0.688-0.359,1.071-0.494 c-0.201-0.485-0.424-0.949-0.493-1.566c-0.432,0.037-0.721,0.21-1.155,0.247c-0.15-0.521-0.34-1.398-0.246-1.894 c0.381-0.006,0.805,0.034,1.072-0.084c0-0.548,0-1.099,0-1.646C0.698,10.514,0.376,10.422,0,10.388 c0.132-0.582,0.175-1.255,0.33-1.811C0.789,8.529,0.965,8.764,1.4,8.741c0.275-0.389,0.275-1.046,0.577-1.4 c-0.201-0.294-0.64-0.35-0.987-0.496c0.128-0.722,0.593-1.11,0.823-1.727C2.171,5.28,2.424,5.551,2.805,5.692 c0.313-0.427,0.632-0.848,0.986-1.236c-0.158-0.335-0.552-0.437-0.742-0.74c0.292-0.585,0.911-0.848,1.32-1.319 c0.292,0.201,0.446,0.547,0.658,0.825c0.548-0.194,0.881-0.604,1.4-0.825c-0.124-0.341-0.234-0.7-0.494-0.907 c0.464-0.415,1.094-0.66,1.81-0.822C7.75,1.074,7.987,1.25,7.992,1.656c0.625-0.033,0.98-0.341,1.648-0.33 C9.625,0.9,9.487,0.604,9.475,0.174C10.152,0.152,10.971-0.126,11.618,0.091z"/>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white text-xs font-bold">24/7</span>
-            </div>
-          </div>
-{/* Hire Me Badge */}
-          <div className="absolute md:bottom-1/2 md:left-0 bottom-48 left-2 animate-spin-slow">
-            <svg fill="#6a8019" height="60px" width="60px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.75 22.75" className="drop-shadow-lg">
-              <path d="M11.618,0.091c0,0.329,0,0.658,0,0.987c0.436,0.168,1.078,0.129,1.561,0.248c0.157-0.286,0.167-0.71,0.251-1.067 c0.729,0.008,1.167,0.312,1.81,0.409c-0.051,0.417-0.208,0.725-0.328,1.07c0.379,0.335,0.994,0.433,1.399,0.74 c0.259-0.26,0.432-0.61,0.578-0.988c0.592,0.288,1.13,0.625,1.564,1.072c-0.135,0.387-0.461,0.583-0.663,0.907 c0.271,0.204,0.358,0.364,0.579,0.574c0.05,0.049,0.498,0.575,0.576,0.578c0.33,0.015,0.561-0.74,0.823-0.741 c0.41-0.003,0.88,1.082,1.155,1.399c-0.168,0.356-0.584,0.461-0.907,0.661c0.15,0.562,0.538,0.887,0.658,1.481 c0.454-0.071,0.703-0.342,1.155-0.412c0.246,0.549,0.461,1.134,0.574,1.812c-0.412,0.056-0.774,0.154-1.15,0.247 c0.025,0.523,0.233,0.87,0.164,1.484c0.27,0.167,0.834,0.045,1.235,0.083c0.195,0.518,0.045,1.343,0,1.895 c-0.31-0.13-0.869-0.011-1.155-0.167c-0.16,0.469-0.215,1.048-0.325,1.566c0.307,0.184,0.695,0.291,1.152,0.328 c-0.109,0.687-0.413,1.184-0.578,1.812c-0.457-0.088-0.8-0.296-1.151-0.495c-0.315,0.43-0.487,0.999-0.827,1.402 c0.3,0.248,0.632,0.465,0.987,0.659c-0.274,0.597-0.668,1.081-1.153,1.482c-0.43-0.118-0.54-0.555-0.906-0.741 c-0.424,0.312-0.708,0.771-1.234,0.986c0.2,0.407,0.589,0.624,0.742,1.072c-0.526,0.349-1.009,0.748-1.646,0.989 c-0.109-0.415-0.34-0.704-0.498-1.071c-0.536,0.15-0.896,0.477-1.48,0.578c0.033,0.485,0.292,0.748,0.33,1.234 c-0.585,0.158-1.134,0.349-1.814,0.413c-0.104-0.335-0.15-0.729-0.163-1.154c-0.633-0.058-1.013,0.14-1.646,0.083 c-0.04,0.398,0.084,0.962-0.084,1.235c-0.651-0.012-1.192-0.129-1.814-0.164c-0.01-0.451,0.096-0.784,0.17-1.154 c-0.399-0.264-1.124-0.197-1.485-0.493c-0.282,0.268-0.308,0.791-0.498,1.151c-0.625-0.194-1.148-0.495-1.729-0.74 c0.099-0.398,0.369-0.62,0.498-0.989c-0.249-0.495-0.929-0.554-1.236-0.99c-0.314,0.237-0.541,0.562-0.741,0.907 c-0.526-0.353-0.998-0.761-1.401-1.234c0.18-0.37,0.553-0.545,0.822-0.822c-0.343-0.428-0.716-0.826-0.986-1.32 c-0.359,0.19-0.601,0.502-1.071,0.577c-0.264-0.534-0.574-1.022-0.827-1.564c0.281-0.243,0.688-0.359,1.071-0.494 c-0.201-0.485-0.424-0.949-0.493-1.566c-0.432,0.037-0.721,0.21-1.155,0.247c-0.15-0.521-0.34-1.398-0.246-1.894 c0.381-0.006,0.805,0.034,1.072-0.084c0-0.548,0-1.099,0-1.646C0.698,10.514,0.376,10.422,0,10.388 c0.132-0.582,0.175-1.255,0.33-1.811C0.789,8.529,0.965,8.764,1.4,8.741c0.275-0.389,0.275-1.046,0.577-1.4 c-0.201-0.294-0.64-0.35-0.987-0.496c0.128-0.722,0.593-1.11,0.823-1.727C2.171,5.28,2.424,5.551,2.805,5.692 c0.313-0.427,0.632-0.848,0.986-1.236c-0.158-0.335-0.552-0.437-0.742-0.74c0.292-0.585,0.911-0.848,1.32-1.319 c0.292,0.201,0.446,0.547,0.658,0.825c0.548-0.194,0.881-0.604,1.4-0.825c-0.124-0.341-0.234-0.7-0.494-0.907 c0.464-0.415,1.094-0.66,1.81-0.822C7.75,1.074,7.987,1.25,7.992,1.656c0.625-0.033,0.98-0.341,1.648-0.33 C9.625,0.9,9.487,0.604,9.475,0.174C10.152,0.152,10.971-0.126,11.618,0.091z"/>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white text-xs font-bold">HIRE ME</span>
-            </div>
-          </div>
+          {/* Right Side - Content */}
+          <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="space-y-6">
+            {/* Intro Text */}
+            <motion.div variants={itemVariants} className="space-y-4">
+              <p className="text-gray-300 text-lg leading-relaxed">
+                Hey there! I'm <span className="font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Ranjit Jana</span>, a passionate{" "}
+                <span className="font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Full Stack MERN Developer</span> specializing in creating
+                stunning, high-performance web applications.
+              </p>
+              <p className="text-gray-400 leading-relaxed">
+                With 6 months of experience at <span className="text-blue-400 font-semibold">North Star Metrics</span>, I've developed crypto-based platforms with real-time data
+                integration and interactive UI components. Now as a freelancer, I'm ready to bring your ideas to life!
+              </p>
+            </motion.div>
+
+            {/* Frontend Skills */}
+            <motion.div variants={itemVariants} className="space-y-3">
+              <div className="flex items-center gap-2 mb-4">
+                <Flame className="w-5 h-5 text-orange-400" />
+                <h3 className="text-xl font-bold text-white">Frontend Mastery</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {skills.frontend.map((skill, index) => {
+                  const Icon = skill.icon;
+                  return (
+                    <motion.div
+                      key={index}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      className="group relative bg-gradient-to-br from-gray-900/80 to-gray-900/40 backdrop-blur-sm border border-gray-800 rounded-xl p-4 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
+                    >
+                      <div className={`absolute inset-0 bg-gradient-to-r ${skill.color} opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300`} />
+                      <div className="flex items-start gap-3 relative z-10">
+                        <Icon className={`w-5 h-5 mt-0.5 flex-shrink-0 bg-gradient-to-r ${skill.color} bg-clip-text text-transparent`} />
+                        <span className="text-sm text-gray-300 group-hover:text-white transition-colors">{skill.text}</span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Backend Skills */}
+            <motion.div variants={itemVariants} className="space-y-3">
+              <div className="flex items-center gap-2 mb-4">
+                <Link2 className="w-5 h-5 text-green-400" />
+                <h3 className="text-xl font-bold text-white">Backend & Integration</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {skills.backend.map((skill, index) => {
+                  const Icon = skill.icon;
+                  return (
+                    <motion.div
+                      key={index}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      className="group relative bg-gradient-to-br from-gray-900/80 to-gray-900/40 backdrop-blur-sm border border-gray-800 rounded-xl p-4 hover:border-green-500/50 transition-all duration-300 cursor-pointer"
+                    >
+                      <div className={`absolute inset-0 bg-gradient-to-r ${skill.color} opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300`} />
+                      <div className="flex items-start gap-3 relative z-10">
+                        <Icon className={`w-5 h-5 mt-0.5 flex-shrink-0 bg-gradient-to-r ${skill.color} bg-clip-text text-transparent`} />
+                        <span className="text-sm text-gray-300 group-hover:text-white transition-colors">{skill.text}</span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* CTA Section */}
+            <motion.div variants={itemVariants} className="pt-6">
+              <div className="bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 border border-blue-500/20 rounded-2xl p-6">
+                <div className="flex items-start gap-3 mb-4">
+                  <Target className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="text-lg font-bold text-white mb-2">Let's Work Together!</h4>
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      Currently available for freelance projects and full-time opportunities. Let's create something amazing together!
+                    </p>
+                  </div>
+                </div>
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl font-semibold text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-300"
+                >
+                  <Rocket className="w-5 h-5" />
+                  <span>Hire Me</span>
+                </motion.a>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes spin-slow {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        @keyframes spin-slow-reverse {
-          from {
-            transform: rotate(360deg);
-          }
-          to {
-            transform: rotate(0deg);
-          }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 12s linear infinite;
-        }
-        .animate-spin-slow-reverse {
-          animation: spin-slow-reverse 12s linear infinite;
-        }
-      `}</style>
     </section>
   );
 };

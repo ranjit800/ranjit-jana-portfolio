@@ -1,5 +1,7 @@
 "use client"
 
+import { Rocket, GraduationCap, Briefcase } from "lucide-react";
+
 const MyEducation = () => {
   
 
@@ -40,12 +42,12 @@ const MyEducation = () => {
   return (
     <section className="bg-black text-white py-16">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-12 text-center text-blue-400">🚀 My Journey</h2>
+        <h2 className="text-4xl font-bold mb-12 text-center text-blue-400 flex items-center justify-center gap-2"><Rocket className="w-8 h-8" /> My Journey</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Education Section */}
           <div  className="bg-gray-900 p-8 rounded-lg shadow-lg border-l-4 border-blue-500 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.5)]">
-            <h3 className="text-3xl font-semibold mb-6 text-blue-400">🎓 Education</h3>
+            <h3 className="text-3xl font-semibold mb-6 text-blue-400 flex items-center gap-2"><GraduationCap className="w-7 h-7" /> Education</h3>
             <div className="space-y-6">
               {educationData.map((edu, index) => (
                 <div key={index} className="bg-gray-800 p-6 rounded-lg shadow-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]">
@@ -60,7 +62,7 @@ const MyEducation = () => {
 
           {/* Experience Section */}
           <div  className="bg-gray-900 p-8 rounded-lg shadow-lg border-l-4 border-green-500 transition-all duration-300 hover:shadow-[0_0_30px_rgba(34,197,94,0.5)]">
-            <h3 className="text-3xl font-semibold mb-6 text-green-400">💼 Experience</h3>
+            <h3 className="text-3xl font-semibold mb-6 text-green-400 flex items-center gap-2"><Briefcase className="w-7 h-7" /> Experience</h3>
             <div className="space-y-6">
               {experienceData.map((exp, index) => (
                 <div key={index} className="bg-gray-800 p-6 rounded-lg shadow-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]">

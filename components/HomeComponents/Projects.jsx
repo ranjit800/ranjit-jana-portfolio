@@ -1,587 +1,270 @@
-
-
-
-
-// "use client";
-
-// import Image from "next/image";
-// import { Swiper, SwiperSlide } from "swiper/react";
-// import { Autoplay, Pagination } from "swiper/modules";
-// import "swiper/css";
-// import "swiper/css/pagination";
-
-// import LabProject1 from "@/public/Images/projects/LabprojectImgs/Labimg1.png";
-// import LabProject2 from "@/public/Images/projects/LabprojectImgs/Labimg2.png";
-// import LabProject3 from "@/public/Images/projects/LabprojectImgs/Labimg3.png";
-// import LabProject4 from "@/public/Images/projects/LabprojectImgs/Labimg4.png";
-// import LabProject5 from "@/public/Images/projects/LabprojectImgs/Labimg5.png";
-// import LabProject6 from "@/public/Images/projects/LabprojectImgs/Labimg6.png";
-
-// import hthpic1 from "@/public/Images/projects/hthimgs/hthimg1.png";
-// import hthpic2 from "@/public/Images/projects/hthimgs/hthimg2.png";
-// import hthpic3 from "@/public/Images/projects/hthimgs/hthimg3.png";
-// import hthpic4 from "@/public/Images/projects/hthimgs/hthimg4.png";
-// import hthpic5 from "@/public/Images/projects/hthimgs/hthimg5.png";
-// import hthpic6 from "@/public/Images/projects/hthimgs/hthimg6.png";
-
-// import refokuspic1 from "@/public/Images/projects/refokus-clone-imgs/refokusclone1.png";
-// import refokuspic2 from "@/public/Images/projects/refokus-clone-imgs/refokusclone2.png";
-// import refokuspic3 from "@/public/Images/projects/refokus-clone-imgs/refokusclone3.png";
-// import refokuspic4 from "@/public/Images/projects/refokus-clone-imgs/refokusclone4.png";
-// import refokuspic5 from "@/public/Images/projects/refokus-clone-imgs/refokusclone5.png";
-
-// import northstarpic1 from "@/public/Images/projects/nts-imgs/img1.png";
-// import northstarpic2 from "@/public/Images/projects/nts-imgs/img2.png";
-// import northstarpic3 from "@/public/Images/projects/nts-imgs/img3.png";
-// import northstarpic4 from "@/public/Images/projects/nts-imgs/img4.png";
-// import northstarpic5 from "@/public/Images/projects/nts-imgs/img5.png";
-
-// import luxora1 from "@/public/Images/projects/luxora-realty/img1.png";
-// import luxora2 from "@/public/Images/projects/luxora-realty/img2.png";
-// import luxora3 from "@/public/Images/projects/luxora-realty/img3.png";
-// import luxora4 from "@/public/Images/projects/luxora-realty/img4.png";
-// import luxora5 from "@/public/Images/projects/luxora-realty/img5.png";
-
-// import movieapp1 from "@/public/Images/projects/movie-app/img1.png";
-// import movieapp2 from "@/public/Images/projects/movie-app/img2.png";
-// import movieapp3 from "@/public/Images/projects/movie-app/img3.png";
-// import movieapp4 from "@/public/Images/projects/movie-app/img4.png";
-// import movieapp5 from "@/public/Images/projects/movie-app/img5.png";
-
-// const projects = [
-//   {
-//     title: "Luxora Realty - MERN Real Estate Platform",
-//     images: [luxora1, luxora2, luxora3, luxora4, luxora5],
-//     description:
-//       "A full-featured real estate listing platform built with the MERN stack. Users can create, edit, and browse listings with authentication powered by Firebase and MongoDB.",
-//     features: ["JWT Auth & Firebase Google Login", "Create, Edit, and Search Listings", "Fully Responsive Design", "Role-Based Access for Private Routes"],
-//     tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Firebase Auth", "Cloudinary"],
-//     liveDemo: "https://luxora-realty-real-estate-services.onrender.com",
-//     github: "https://github.com/ranjit800/mern-real-estate",
-//   },
-//   {
-//     title: "Rj Movie App",
-//     images: [movieapp1, movieapp2, movieapp3, movieapp4, movieapp5],
-//     description:
-//       "A React-based movie browsing platform that fetches and displays trending movies, TV shows, and web series using a third-party API. Users can explore detailed information, ratings, and watch trailers.",
-//     features: ["Search and Filter Movies & Series", "API-based Real-Time Data", "View Ratings and Descriptions", "Watch Official Trailers"],
-//     tech: ["React", "TMDB API", "Axios", "React Router", "Tailwind CSS"],
-//     liveDemo: "https://rj-movie-find-app.onrender.com/",
-//     github: "https://github.com/ranjit800/Rj-movie-app",
-//   },
-//   {
-//     title: "Nakya - Chemistry Lab Management System (In Development)",
-//     images: [LabProject1, LabProject2, LabProject3, LabProject4, LabProject5, LabProject6],
-//     description:
-//       "A comprehensive chemistry lab management system currently under active development. Building a modern solution for experiment tracking, inventory management and data analysis.",
-//     features: ["Experiment Tracking", "Chemical Inventory", "Data Visualization", "API Integration"],
-//     tech: ["React", "Redux", "REST APIs", "Chart.js"],
-//     liveDemo: "Coming Soon",
-//     github: "https://github.com/ranjit800/nakya-lab",
-//   },
-//   {
-//     title: "HTH True and Hotel",
-//     images: [hthpic1, hthpic2, hthpic3, hthpic4, hthpic5, hthpic6],
-//     description: "A modern hotel booking website with an elegant UI and seamless user experience.",
-//     features: ["Responsive Design", "Room Booking UI", "Interactive Gallery", "Contact Forms"],
-//     tech: ["Next.js", "Tailwind CSS", "React Icons", "Framer Motion"],
-//     liveDemo: "https://hth-ture-and-hotel.vercel.app/",
-//     github: "https://github.com/ranjit800/hthTureAndHotel",
-//   },
-//   {
-//     title: "Refokus Clone",
-//     images: [refokuspic1, refokuspic2, refokuspic3, refokuspic4, refokuspic5],
-//     description: "A pixel-perfect clone of Refokus.com featuring smooth animations and transitions using Framer Motion and Locomotive Scroll.",
-//     features: ["Smooth Scroll", "Page Transitions", "Interactive Animations", "Responsive Design"],
-//     tech: ["React", "Framer Motion", "Locomotive Scroll", "Tailwind CSS"],
-//     liveDemo: "https://refokus-clone-rj.vercel.app/",
-//     github: "https://github.com/ranjit800/refokus-clone",
-//   },
-//   {
-//     title: "North Star Metricx - Crypto Platform Website",
-//     images: [northstarpic1, northstarpic2, northstarpic3, northstarpic4, northstarpic5],
-//     description: "A fully responsive cryptocurrency platform offering real-time market data, seamless trading experience, and secure API integration.",
-//     features: ["GSAP Animations for Smooth UI", "Full API Integration with Crypto Data", "Super Responsive UI for All Devices", "Multi-Currency & Payment Options"],
-//     tech: ["React", "Next.js", "Tailwind CSS", "GSAP", "Node.js", "WebSockets"],
-//     liveDemo: "https://your-live-demo.com",
-//     github: "https://github.com/your-repo",
-//   },
-// ];
-
-// const Projects = () => {
-//   return (
-//     <section className="bg-black text-white py-8 sm:py-16">
-//       <div className="container mx-auto px-4 sm:px-6 text-center">
-//         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-8 bg-gradient-to-r from-blue-400 to-pink-400 inline-block text-transparent bg-clip-text">
-//           🚀 My Projects
-//         </h2>
-//         <p className="text-gray-300 mb-6 sm:mb-8 text-sm sm:text-base px-2">Here are some of my best projects showcasing my frontend expertise.</p>
-
-//         {/* Project Cards */}
-//         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-//           {projects.map((project, index) => (
-//             <div key={index} className="bg-gray-900 p-4 sm:p-6 rounded-xl shadow-lg transform hover:scale-105 transition-all hover:shadow-2xl">
-//               <div className="swiper-container">
-//                 <style jsx global>{`
-//                   .swiper-pagination-bullet {
-//                     background-color: white !important;
-//                     opacity: 0.5;
-//                   }
-//                   .swiper-pagination-bullet-active {
-//                     opacity: 1;
-//                     background-color: #3b82f6 !important;
-//                   }
-//                 `}</style>
-//                 <Swiper
-//                   modules={[Autoplay, Pagination]}
-//                   spaceBetween={30}
-//                   centeredSlides={true}
-//                   autoplay={{
-//                     delay: 2500,
-//                     disableOnInteraction: false,
-//                   }}
-//                   pagination={{
-//                     clickable: true,
-//                   }}
-//                   className="mb-4"
-//                 >
-//                   {project.images.map((img, i) => (
-//                     <SwiperSlide key={i}>
-//                       <Image
-//                         src={img}
-//                         alt={`${project.title} screenshot ${i + 1}`}
-//                         className="rounded-lg object-cover w-full h-48 sm:h-64 md:h-72"
-//                         width={500}
-//                         height={300}
-//                         priority={i === 0}
-//                       />
-//                     </SwiperSlide>
-//                   ))}
-//                 </Swiper>
-//               </div>
-//               <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-blue-400 mb-2">{project.title}</h3>
-//               <p className="text-gray-300 mt-2 text-sm sm:text-base leading-relaxed">{project.description}</p>
-//               <ul className="text-gray-400 text-xs sm:text-sm mt-3 space-y-1">
-//                 {project.features.map((feature, i) => (
-//                   <li key={i} className="flex items-start">
-//                     <span className="mr-2 mt-0.5">✅</span>
-//                     <span>{feature}</span>
-//                   </li>
-//                 ))}
-//               </ul>
-//               <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row justify-center gap-2 sm:gap-4">
-//                 <a
-//                   href={project.liveDemo}
-//                   target="_blank"
-//                   rel="noopener noreferrer"
-//                   className="px-3 sm:px-4 py-2 bg-blue-500 rounded-lg font-semibold text-white shadow-md hover:bg-blue-600 transition text-sm sm:text-base"
-//                 >
-//                   🔥 Live Demo
-//                 </a>
-//                 <a
-//                   href={project.github}
-//                   target="_blank"
-//                   rel="noopener noreferrer"
-//                   className="px-3 sm:px-4 py-2 bg-gray-700 rounded-lg font-semibold text-white shadow-md hover:bg-gray-800 transition text-sm sm:text-base"
-//                 >
-//                   💻 GitHub
-//                 </a>
-//               </div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default Projects;
-
-
-
 "use client";
 
-import Image from "next/image";
+import React, { useRef } from "react";
+import { motion } from "motion/react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { EffectCoverflow, Autoplay } from "swiper/modules";
+import { Rocket, Flame, Github, ExternalLink, Briefcase, User, ArrowRight } from "lucide-react";
 import "swiper/css";
-import "swiper/css/pagination";
+import "swiper/css/effect-coverflow";
+import "swiper/css/autoplay";
+import Image from "next/image";
 
-import LabProject1 from "@/public/Images/projects/LabprojectImgs/Labimg1.png";
-import LabProject2 from "@/public/Images/projects/LabprojectImgs/Labimg2.png";
-import LabProject3 from "@/public/Images/projects/LabprojectImgs/Labimg3.png";
-import LabProject4 from "@/public/Images/projects/LabprojectImgs/Labimg4.png";
-import LabProject5 from "@/public/Images/projects/LabprojectImgs/Labimg5.png";
-import LabProject6 from "@/public/Images/projects/LabprojectImgs/Labimg6.png";
-
-import hthpic1 from "@/public/Images/projects/hthimgs/hthimg1.png";
-import hthpic2 from "@/public/Images/projects/hthimgs/hthimg2.png";
-import hthpic3 from "@/public/Images/projects/hthimgs/hthimg3.png";
-import hthpic4 from "@/public/Images/projects/hthimgs/hthimg4.png";
-import hthpic5 from "@/public/Images/projects/hthimgs/hthimg5.png";
-import hthpic6 from "@/public/Images/projects/hthimgs/hthimg6.png";
-
-import refokuspic1 from "@/public/Images/projects/refokus-clone-imgs/refokusclone1.png";
-import refokuspic2 from "@/public/Images/projects/refokus-clone-imgs/refokusclone2.png";
-import refokuspic3 from "@/public/Images/projects/refokus-clone-imgs/refokusclone3.png";
-import refokuspic4 from "@/public/Images/projects/refokus-clone-imgs/refokusclone4.png";
-import refokuspic5 from "@/public/Images/projects/refokus-clone-imgs/refokusclone5.png";
-
-import northstarpic1 from "@/public/Images/projects/nts-imgs/img1.png";
-import northstarpic2 from "@/public/Images/projects/nts-imgs/img2.png";
-import northstarpic3 from "@/public/Images/projects/nts-imgs/img3.png";
-import northstarpic4 from "@/public/Images/projects/nts-imgs/img4.png";
-import northstarpic5 from "@/public/Images/projects/nts-imgs/img5.png";
-
-import luxora1 from "@/public/Images/projects/luxora-realty/img1.png";
-import luxora2 from "@/public/Images/projects/luxora-realty/img2.png";
-import luxora3 from "@/public/Images/projects/luxora-realty/img3.png";
-import luxora4 from "@/public/Images/projects/luxora-realty/img4.png";
-import luxora5 from "@/public/Images/projects/luxora-realty/img5.png";
-
-import movieapp1 from "@/public/Images/projects/movie-app/img1.png";
-import movieapp2 from "@/public/Images/projects/movie-app/img2.png";
-import movieapp3 from "@/public/Images/projects/movie-app/img3.png";
-import movieapp4 from "@/public/Images/projects/movie-app/img4.png";
-import movieapp5 from "@/public/Images/projects/movie-app/img5.png";
-
-// Placeholder image for AI Interview Prep Assistant
-import aiInterviewPrepImg from "@/public/Images/projects/ai-interview-prep/cover.png";
+// Import project images
+import aiCover from "@/public/Images/projects/ai-interview-prep/cover.png";
+import movieImg1 from "@/public/Images/projects/movie-app/img1.png";
+import luxoraImg1 from "@/public/Images/projects/luxora-realty/img1.png";
+import refokusImg1 from "@/public/Images/projects/refokus-clone-imgs/refokusclone1.png";
+import labImg1 from "@/public/Images/projects/LabprojectImgs/Labimg1.png";
+import hthImg1 from "@/public/Images/projects/hthimgs/hthimg1.png";
+import northstarImg1 from "@/public/Images/projects/nts-imgs/img1.png";
 
 const projects = [
   {
-    title: "Luxora Realty - MERN Real Estate Platform",
-    images: [luxora1, luxora2, luxora3, luxora4, luxora5],
-    description:
-      "A full-featured real estate listing platform built with the MERN stack. Users can create, edit, and browse listings with authentication powered by Firebase and MongoDB.",
-    features: [
-      "JWT Auth & Firebase Google Login",
-      "Create, Edit, and Search Listings",
-      "Fully Responsive Design",
-      "Role-Based Access for Private Routes",
-    ],
-    tech: [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Tailwind CSS",
-      "Firebase Auth",
-      "Cloudinary",
-    ],
-    liveDemo: "https://luxora-realty-real-estate-services.onrender.com",
-    github: "https://github.com/ranjit800/mern-real-estate",
+    _id: "1",
+    type: "Professional",
+    name: "AI Interview Prep Assistant",
+    desc: "An intelligent, AI-powered learning platform designed to help users master any topic for technical interviews. Features dynamic quiz generation, gamified points system, and full user authentication with JWT.",
+    visitURL: "https://ai-interview-prep-rk35.vercel.app/login",
+    repo: "https://github.com/ranjit800/ai-interview-prep",
+    imageUrl: aiCover,
+    tech: ["Next.js", "MongoDB", "Google Gemini API", "JWT Auth"],
   },
   {
-    title: "Rj Movie App",
-    images: [movieapp1, movieapp2, movieapp3, movieapp4, movieapp5],
-    description:
-      "A React-based movie browsing platform that fetches and displays trending movies, TV shows, and web series using a third-party API. Users can explore detailed information, ratings, and watch trailers.",
-    features: [
-      "Search and Filter Movies & Series",
-      "API-based Real-Time Data",
-      "View Ratings and Descriptions",
-      "Watch Official Trailers",
-    ],
-    tech: ["React", "TMDB API", "Axios", "React Router", "Tailwind CSS"],
-    liveDemo: "https://rj-movie-find-app.onrender.com/",
-    github: "https://github.com/ranjit800/Rj-movie-app",
+    _id: "2",
+    type: "Professional",
+    name: "Luxora Realty",
+    desc: "A full-featured real estate listing platform built with the MERN stack. Users can create, edit, and browse listings with authentication powered by Firebase and MongoDB.",
+    visitURL: "https://luxora-realty-real-estate-services.onrender.com",
+    repo: "https://github.com/ranjit800/mern-real-estate",
+    imageUrl: luxoraImg1,
+    tech: ["React", "Node.js", "MongoDB", "Firebase"],
   },
   {
-    title: "Nakya - Chemistry Lab Management System (In Development)",
-    images: [
-      LabProject1,
-      LabProject2,
-      LabProject3,
-      LabProject4,
-      LabProject5,
-      LabProject6,
-    ],
-    description:
-      "A comprehensive chemistry lab management system currently under active development. Building a modern solution for experiment tracking, inventory management and data analysis.",
-    features: [
-      "Experiment Tracking",
-      "Chemical Inventory",
-      "Data Visualization",
-      "API Integration",
-    ],
-    tech: ["React", "Redux", "REST APIs", "Chart.js"],
-    liveDemo: "Coming Soon",
-    github: "https://github.com/ranjit800/nakya-lab",
+    _id: "3",
+    type: "Professional",
+    name: "Rj Movie App",
+    desc: "A React-based movie browsing platform that fetches and displays trending movies, TV shows, and web series using the TMDB API. Features search, filters, ratings, and trailer viewing.",
+    visitURL: "https://rj-movie-find-app.onrender.com/",
+    repo: "https://github.com/ranjit800/Rj-movie-app",
+    imageUrl: movieImg1,
+    tech: ["React", "TMDB API", "Tailwind CSS"],
   },
   {
-    title: "HTH True and Hotel",
-    images: [hthpic1, hthpic2, hthpic3, hthpic4, hthpic5, hthpic6],
-    description:
-      "A modern hotel booking website with an elegant UI and seamless user experience.",
-    features: [
-      "Responsive Design",
-      "Room Booking UI",
-      "Interactive Gallery",
-      "Contact Forms",
-    ],
-    tech: ["Next.js", "Tailwind CSS", "React Icons", "Framer Motion"],
-    liveDemo: "https://hth-ture-and-hotel.vercel.app/",
-    github: "https://github.com/ranjit800/hthTureAndHotel",
+    _id: "4",
+    type: "Work",
+    name: "North Star Metricx",
+    desc: "A fully responsive cryptocurrency platform offering real-time market data, seamless trading experience, and secure API integration with GSAP animations for smooth UI.",
+    visitURL: "",
+    repo: "",
+    imageUrl: northstarImg1,
+    tech: ["Next.js", "GSAP", "WebSockets"],
   },
   {
-    title: "Refokus Clone",
-    images: [
-      refokuspic1,
-      refokuspic2,
-      refokuspic3,
-      refokuspic4,
-      refokuspic5,
-    ],
-    description:
-      "A pixel-perfect clone of Refokus.com featuring smooth animations and transitions using Framer Motion and Locomotive Scroll.",
-    features: [
-      "Smooth Scroll",
-      "Page Transitions",
-      "Interactive Animations",
-      "Responsive Design",
-    ],
-    tech: ["React", "Framer Motion", "Locomotive Scroll", "Tailwind CSS"],
-    liveDemo: "https://refokus-clone-rj.vercel.app/",
-    github: "https://github.com/ranjit800/refokus-clone",
+    _id: "5",
+    type: "Professional",
+    name: "Refokus Clone",
+    desc: "A pixel-perfect clone of Refokus.com featuring smooth animations and transitions using Framer Motion and Locomotive Scroll with an interactive, responsive design.",
+    visitURL: "https://refokus-clone-rj.vercel.app/",
+    repo: "https://github.com/ranjit800/refokus-clone",
+    imageUrl: refokusImg1,
+    tech: ["React", "Framer Motion", "Locomotive Scroll"],
   },
   {
-    title: "North Star Metricx - Crypto Platform Website",
-    images: [
-      northstarpic1,
-      northstarpic2,
-      northstarpic3,
-      northstarpic4,
-      northstarpic5,
-    ],
-    description:
-      "A fully responsive cryptocurrency platform offering real-time market data, seamless trading experience, and secure API integration.",
-    features: [
-      "GSAP Animations for Smooth UI",
-      "Full API Integration with Crypto Data",
-      "Super Responsive UI for All Devices",
-      "Multi-Currency & Payment Options",
-    ],
-    tech: [
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "GSAP",
-      "Node.js",
-      "WebSockets",
-    ],
-    liveDemo: "https://your-live-demo.com",
-    github: "https://github.com/your-repo",
+    _id: "6",
+    type: "Professional",
+    name: "HTH Ture and Hotel",
+    desc: "A modern hotel booking website with an elegant UI and seamless user experience. Features responsive design, room booking UI, and interactive gallery.",
+    visitURL: "https://hth-ture-and-hotel.vercel.app/",
+    repo: "https://github.com/ranjit800/hthTureAndHotel",
+    imageUrl: hthImg1,
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
   },
   {
-    title: "AI Interview Prep Assistant",
-    images: [aiInterviewPrepImg],
-    description:
-      "An intelligent, AI-powered learning platform designed to help users master any topic for technical interviews. A modern, full-stack solution for interactive learning, dynamic quiz generation, and interview practice, built with the MERN stack and Next.js.",
-    features: [
-      "AI-Powered Conversational Learning: Engage in dynamic conversations on any topic and choose to learn deeply, get a quick summary, or test your knowledge.",
-      "Dynamic Quiz & Test Generation: Instantly generate interactive in-chat quizzes or comprehensive 25-question formal tests using the Google Gemini API.",
-      "Gamified Points System: Earn points for completing quizzes and tests, making the learning process more engaging and rewarding.",
-      "Full User Authentication: Secure and robust user management system with JWT-based authentication for registration, login, and protected routes.",
-      "Advanced Chat Management: Features a responsive, ChatGPT-like interface with options to rename, pin, and delete chat conversations.",
-    ],
-    tech: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Google Gemini API",
-      "JWT Auth",
-      "Tailwind CSS",
-    ],
-    liveDemo: "https://ai-interview-prep-rk35.vercel.app/login",
-    github: "https://github.com/ranjit800/ai-interview-prep",
+    _id: "7",
+    type: "Personal",
+    name: "Nakya Lab Management",
+    desc: "A comprehensive chemistry lab management system currently under active development. Building a modern solution for experiment tracking, inventory management and data analysis.",
+    visitURL: "",
+    repo: "https://github.com/ranjit800/nakya-lab",
+    imageUrl: labImg1,
+    tech: ["React", "Redux", "Chart.js"],
   },
 ];
 
 const Projects = () => {
-  return (
-    <section className="bg-black text-white py-8 sm:py-16">
-      <div className="container mx-auto px-4 sm:px-6 text-center">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-8 bg-gradient-to-r from-blue-400 to-pink-400 inline-block text-transparent bg-clip-text">
-          🚀 My Projects
-        </h2>
-        <p className="text-gray-300 mb-6 sm:mb-8 text-sm sm:text-base px-2">
-          Here are some of my best projects showcasing my frontend expertise.
-        </p>
+  const swiperRef = useRef(null);
 
-        {/* Mobile: Swipe through project cards (shows ~1.1 cards) */}
-        <div className="sm:hidden">
+  const slides = projects.length < 3 ? [...projects, ...projects] : projects;
+
+  return (
+    <div className="relative h-auto w-full overflow-x-hidden bg-black py-20 md:py-32">
+      <div className="relative mx-auto h-auto w-full max-w-[1600px] px-3 md:px-8 flex flex-col items-center">
+        {/* Heading */}
+        <motion.div
+          className="relative h-28 flex justify-center items-end mb-8"
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <h2 className="absolute font-bold tracking-tight text-white/10 text-7xl md:text-8xl">Projects</h2>
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent flex items-center gap-3">
+            <Rocket className="w-10 h-10 text-blue-400" />
+            My Projects
+          </h1>
+        </motion.div>
+
+        {/* Swiper */}
+        <div className="relative w-full h-auto pt-14">
           <Swiper
-            modules={[Pagination]}
-            slidesPerView={1.1}
-            spaceBetween={16}
-            centeredSlides={false}
-            pagination={{ clickable: true }}
-            className="mb-4"
+            modules={[EffectCoverflow, Autoplay]}
+            effect="coverflow"
+            grabCursor={true}
+            centeredSlides={true}
+            loop={true}
+            slidesPerView={3}
+            spaceBetween={-200}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+            }}
+            speed={900}
+            coverflowEffect={{
+              rotate: 0,
+              stretch: 0,
+              depth: 400,
+              modifier: 3,
+              slideShadows: true,
+              scale: 1,
+            }}
+            className="w-full"
+            style={{ paddingBottom: "60px", minHeight: "650px" }}
+            breakpoints={{
+              0: { slidesPerView: 1, spaceBetween: 0 },
+              640: { slidesPerView: 1.2, spaceBetween: -60 },
+              1024: { slidesPerView: 3, spaceBetween: -200 },
+              1400: { slidesPerView: 3, spaceBetween: -320 },
+            }}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
           >
-            {projects.map((project, index) => (
-              <SwiperSlide key={index}>
-                <div className="bg-gray-900 p-4 sm:p-6 rounded-xl shadow-lg transform hover:scale-105 transition-all hover:shadow-2xl">
-                  <div className="swiper-container">
-                    <style jsx global>{`
-                      .swiper-pagination-bullet {
-                        background-color: white !important;
-                        opacity: 0.5;
-                      }
-                      .swiper-pagination-bullet-active {
-                        opacity: 1;
-                        background-color: #3b82f6 !important;
-                      }
-                    `}</style>
-                    <Swiper
-                      modules={[Autoplay, Pagination]}
-                      spaceBetween={30}
-                      centeredSlides={true}
-                      autoplay={{
-                        delay: 2500,
-                        disableOnInteraction: false,
-                      }}
-                      pagination={{
-                        clickable: true,
-                      }}
-                      className="mb-4"
-                    >
-                      {project.images.map((img, i) => (
-                        <SwiperSlide key={i}>
-                          <Image
-                            src={img}
-                            alt={`${project.title} screenshot ${i + 1}`}
-                            className="rounded-lg object-cover w-full h-48 sm:h-64 md:h-72"
-                            width={500}
-                            height={300}
-                            priority={i === 0}
-                          />
-                        </SwiperSlide>
-                      ))}
-                    </Swiper>
+            {slides.map((project, idx) => (
+              <SwiperSlide
+                key={idx}
+                className="relative w-[400px] md:w-[500px] lg:w-[600px] h-[650px] sm:h-[600px] md:h-[700px] min-h-[650px] transition-transform bg-gradient-to-br from-gray-900 via-gray-800 to-black border border-gray-700/50"
+                style={{
+                  borderRadius: "36px",
+                  overflow: "hidden",
+                  boxShadow: "0 20px 60px 0 rgba(59, 130, 246, 0.3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "stretch",
+                }}
+                onMouseEnter={() => swiperRef.current?.autoplay?.stop()}
+                onMouseLeave={() => swiperRef.current?.autoplay?.start()}
+              >
+                {/* Image Section */}
+                <div className="relative w-full h-[240px] md:h-[350px] overflow-hidden bg-gray-900">
+                  <Image src={project.imageUrl} alt={project.name} fill className="object-cover hover:scale-110 transition-transform duration-700" />
+                </div>
+
+                {/* Project Details */}
+                <div className="relative p-6 w-full h-full flex flex-col justify-start items-start">
+                  <div className="w-full flex flex-col md:flex-row items-start md:items-center gap-3 mb-4">
+                    <h2 className="text-white text-2xl md:text-3xl font-bold">{project.name}</h2>
+                    <div className="flex items-center text-xs text-white/90 gap-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 px-3 py-1.5 border border-blue-500/30 rounded-full">
+                      {project.type === "Personal" ? (
+                        <User className="w-3 h-3 text-blue-400" />
+                      ) : project.type === "Work" ? (
+                        <Briefcase className="w-3 h-3 text-purple-400" />
+                      ) : (
+                        <Flame className="w-3 h-3 text-orange-400" />
+                      )}
+                      <p className="font-semibold">{project.type}</p>
+                    </div>
                   </div>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-blue-400 mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-300 mt-2 text-sm sm:text-base leading-relaxed">
-                    {project.description}
-                  </p>
-                  <ul className="text-gray-400 text-xs sm:text-sm mt-3 space-y-1">
-                    {project.features.map((feature, i) => (
-                      <li key={i} className="flex items-start">
-                        <span className="mr-2 mt-0.5">✅</span>
-                        <span>{feature}</span>
-                      </li>
+
+                  <p className="text-sm leading-relaxed text-gray-300 mb-4 line-clamp-4">{project.desc}</p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech, i) => (
+                      <span key={i} className="text-xs px-3 py-1 bg-gray-800/50 border border-gray-700 rounded-full text-gray-300">
+                        {tech}
+                      </span>
                     ))}
-                  </ul>
-                  <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row justify-center gap-2 sm:gap-4">
-                    <a
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 sm:px-4 py-2 bg-blue-500 rounded-lg font-semibold text-white shadow-md hover:bg-blue-600 transition text-sm sm:text-base"
-                    >
-                      🔥 Live Demo
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 sm:px-4 py-2 bg-gray-700 rounded-lg font-semibold text-white shadow-md hover:bg-gray-800 transition text-sm sm:text-base"
-                    >
-                      💻 GitHub
-                    </a>
                   </div>
+                </div>
+
+                {/* Links Section */}
+                <div className="absolute bottom-6 right-6 flex items-center justify-end gap-3">
+                  {project.visitURL !== "" ? (
+                    <a
+                      href={project.visitURL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full flex items-center justify-center gap-2 font-semibold text-sm hover:scale-105 transition-all shadow-lg shadow-blue-500/50"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Live</span>
+                    </a>
+                  ) : (
+                    <div className="px-4 py-2 bg-gray-800/50 border border-gray-700 text-gray-500 rounded-full flex items-center justify-center gap-2 text-sm">
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Private</span>
+                    </div>
+                  )}
+
+                  {project.repo !== "" ? (
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 text-white rounded-full flex items-center justify-center gap-2 font-semibold text-sm hover:scale-105 transition-all border border-gray-600"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Code</span>
+                    </a>
+                  ) : (
+                    <div className="px-4 py-2 bg-gray-800/50 border border-gray-700 text-gray-500 rounded-full flex items-center justify-center gap-2 text-sm">
+                      <Github className="w-4 h-4" />
+                      <span>Private</span>
+                    </div>
+                  )}
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
 
-        {/* Desktop/Tablet Grid Cards */}
-        <div className="hidden sm:grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="bg-gray-900 p-4 sm:p-6 rounded-xl shadow-lg transform hover:scale-105 transition-all hover:shadow-2xl"
-            >
-              <div className="swiper-container">
-                <style jsx global>{`
-                  .swiper-pagination-bullet {
-                    background-color: white !important;
-                    opacity: 0.5;
-                  }
-                  .swiper-pagination-bullet-active {
-                    opacity: 1;
-                    background-color: #3b82f6 !important;
-                  }
-                `}</style>
-                <Swiper
-                  modules={[Autoplay, Pagination]}
-                  spaceBetween={30}
-                  centeredSlides={true}
-                  autoplay={{
-                    delay: 2500,
-                    disableOnInteraction: false,
-                  }}
-                  pagination={{
-                    clickable: true,
-                  }}
-                  className="mb-4"
-                >
-                  {project.images.map((img, i) => (
-                    <SwiperSlide key={i}>
-                      <Image
-                        src={img}
-                        alt={`${project.title} screenshot ${i + 1}`}
-                        className="rounded-lg object-cover w-full h-48 sm:h-64 md:h-72"
-                        width={500}
-                        height={300}
-                        priority={i === 0}
-                      />
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-              </div>
-              <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-blue-400 mb-2">
-                {project.title}
-              </h3>
-              <p className="text-gray-300 mt-2 text-sm sm:text-base leading-relaxed">
-                {project.description}
-              </p>
-              <ul className="text-gray-400 text-xs sm:text-sm mt-3 space-y-1">
-                {project.features.map((feature, i) => (
-                  <li key={i} className="flex items-start">
-                    <span className="mr-2 mt-0.5">✅</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row justify-center gap-2 sm:gap-4">
-                <a
-                  href={project.liveDemo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 sm:px-4 py-2 bg-blue-500 rounded-lg font-semibold text-white shadow-md hover:bg-blue-600 transition text-sm sm:text-base"
-                >
-                  🔥 Live Demo
-                </a>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 sm:px-4 py-2 bg-gray-700 rounded-lg font-semibold text-white shadow-md hover:bg-gray-800 transition text-sm sm:text-base"
-                >
-                  💻 GitHub
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* GitHub CTA */}
+        <motion.a
+          className="group flex items-center gap-4 text-lg pl-6 pr-2 py-2 border-2 border-white/30 rounded-full 
+                     transition-all duration-300 ease-in-out hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-600 hover:border-transparent hover:cursor-pointer mt-8"
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          whileHover="hover"
+          href="https://github.com/ranjit800"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="text-white group-hover:text-white font-semibold">View More on GitHub</span>
+          <motion.div
+            variants={{
+              hover: { rotate: 360, scale: 1.1 },
+            }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+            className="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center"
+          >
+            <ArrowRight className="text-white" size={20} />
+          </motion.div>
+        </motion.a>
       </div>
-    </section>
+    </div>
   );
 };
 

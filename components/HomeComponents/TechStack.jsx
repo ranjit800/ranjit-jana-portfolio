@@ -82,6 +82,7 @@
 
 import React, { useState, useEffect } from "react";
 import Marquee from "react-fast-marquee";
+import { Zap } from "lucide-react";
 import "remixicon/fonts/remixicon.css";
 
 // A simple hook to check for screen size
@@ -154,8 +155,8 @@ const TechStack = () => {
   return (
     <section className="bg-black text-white py-20 overflow-hidden">
       <div className="container mx-auto text-center px-4">
-        <h2 className="text-4xl md:text-5xl font-bold mb-16 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 text-transparent bg-clip-text">
-          ⚡ My Tech Arsenal
+        <h2 className="text-4xl md:text-5xl font-bold mb-16 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 inline-flex items-center gap-2 text-transparent bg-clip-text">
+          <Zap className="w-10 h-10 text-yellow-400" /> My Tech Arsenal
         </h2>
 
         <div className="flex flex-col gap-12">
